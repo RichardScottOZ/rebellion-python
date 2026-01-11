@@ -153,14 +153,12 @@ def main():
     
     parser.add_argument(
         "--email",
-        required=True,
         help="Email address (or set REBELLION_EMAIL env var)",
         default=os.environ.get("REBELLION_EMAIL")
     )
     
     parser.add_argument(
         "--password",
-        required=True,
         help="Password (or set REBELLION_PASSWORD env var)",
         default=os.environ.get("REBELLION_PASSWORD")
     )
@@ -193,6 +191,11 @@ def main():
     
     if not args.command:
         parser.print_help()
+        sys.exit(1)
+    
+    # Check that email and password are provided
+    if not args.email or not args.password:
+        print("Error: --email and --password are required (or set REBELLION_EMAIL and REBELLION_PASSWORD)", file=sys.stderr)
         sys.exit(1)
     
     # Create client

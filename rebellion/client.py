@@ -238,23 +238,29 @@ class Client:
             raise Exception(f"Expected an array got: {resp}")
         
         products = []
+        current_product = None
+        
         for value in resp:
             if not isinstance(value, dict):
                 continue
             
             obj_type = value.get("type", "")
             if obj_type.lower() == "product":
+                # Save previous product if exists
+                if current_product:
+                    products.append(current_product)
+                
+                # Start new product
                 data = value.get("data", {})
-                product = Product(
+                current_product = Product(
                     id=value.get("id"),
                     product_code=data.get("productCode", ""),
                     name=data.get("name", ""),
                     media=[]
                 )
-                products.insert(0, product)
             elif obj_type.lower() == "medium":
                 data = value.get("data", {})
-                if products:
+                if current_product:
                     medium = Medium(
                         id=value.get("id"),
                         content_type=data.get("contentType", ""),
@@ -262,7 +268,11 @@ class Client:
                         md5=data.get("md5", ""),
                         file_size=data.get("size", 0)
                     )
-                    products[0].media.append(medium)
+                    current_product.media.append(medium)
+        
+        # Don't forget the last product
+        if current_product:
+            products.append(current_product)
         
         return products
     
