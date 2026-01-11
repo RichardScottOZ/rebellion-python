@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "A tool to download 2000AD comics"
 readme = "README.md"
 requires-python = ">=3.8"
+license = {text = "MIT"}
 authors = [
     {name = "Daniel Parnell", email = "me@danielparnell.com"},
 ]
